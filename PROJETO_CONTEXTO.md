@@ -29,7 +29,7 @@ Mapa dos arquivos:
 | `supabase/schema.sql` | Schema completo com as políticas RLS. Rodar no SQL Editor |
 | `supabase/002_ranking_fumaca.sql` | Migração: colunas `rank_ms`, `rank_at`, `smoke` em `profiles` |
 | `vercel.json` | Só `Cache-Control: no-cache` para `/sw.js` (Vercel é alternativa, não é o deploy atual) |
-| `tests/` | **Não commitado.** Vitest + jsdom (ver "Onde parei") |
+| `tests/` | Vitest + jsdom (ver "Onde parei"). Desde 2026-12-06 está commitado na branch **`wip/testes-vitest`** (com `package.json`), fora da `main`: `git checkout wip/testes-vitest` |
 
 ## Como rodar
 
@@ -65,7 +65,7 @@ Mapa dos arquivos:
   - `2c1aa6c`: tema claro/escuro/automático sem piscar; avisos quando alguém entra num grupo seu e quando um amigo completa um marco; grupos atualizados a cada minuto.
   - `a120482`: **"ranking com fumaça"**. O nível passou a vir do tempo acumulado sem fumar: um cigarro não derruba o nível, só cobre o ícone de fumaça, e subir de nível limpa a fumaça. O perfil publica `rank_ms`, `rank_at` e `smoke` (migração 002). Entrou também o card "Instale o Respira".
   - `60710f7`: **o 3º cigarro passou a zerar tudo** (volta para Fumaça com progresso zero). Antes, caía só um nível. Os erros de e-mail passaram a mostrar o motivo real (e-mail em uso, limite de envio do Supabase etc.).
-- **2026-10-06:** criada uma suíte de testes (Vitest + jsdom) e `package.json`. **Não commitada.**
+- **2026-10-06:** criada uma suíte de testes (Vitest + jsdom) e `package.json`. Commitada em 2026-12-06 na branch `wip/testes-vitest`.
 - **Descartado ou adiado:** a v2 com **Web Push de backend** (Railway + VAPID, ou Supabase Edge Function + VAPID), para que os lembretes e avisos funcionem com o app fechado. Nunca foi feita. Contas e sincronização foram feitas via Supabase, e não com um backend próprio.
 
 ## Onde parei
